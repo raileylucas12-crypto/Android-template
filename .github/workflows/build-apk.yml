@@ -22,12 +22,7 @@ jobs:
       - name: Assemble Debug APK
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug \
-            -x ktlintCheck \
-            -x ktlint \
-            -x detekt \
-            -x spotlessCheck \
-            -x spotlessApply
+          ./gradlew assembleDebug -x ktlintCheck -x detekt -x spotlessCheck
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
